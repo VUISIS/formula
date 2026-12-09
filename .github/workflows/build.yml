@@ -6,19 +6,14 @@ on: [push, pull_request]
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: | 
-            8.x
-            10.x
-            11.x
-      - name: 'Checkout codebase'
-        uses: actions/checkout@v2.4.0
-      - uses: cachix/install-nix-action@v22
+      # The Nix build brings its own .NET SDK and fetches Z3 itself (see formula.nix).
+      - uses: cachix/install-nix-action@v32
       - run: nix --experimental-features 'nix-command flakes' build -L
+      - name: Smoke test
+        run: printf 'load Src/Tests/models/graphs.4ml\nexit\n' | ./result/bin/formula -noninteractive | grep -q '(Compiled) graphs.4ml'

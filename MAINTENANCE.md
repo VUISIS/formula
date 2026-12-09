@@ -119,8 +119,6 @@ On macOS the CLI starts an interactive prompt that reads keys directly and throw
 ## Open tasks
 
 - [ ] **Run CI on Linux and Windows.** The upgrade was only built and tested on macOS ARM64.
-- [ ] **Nix CI job.** `build.yml` still uses `cachix/install-nix-action@v22` and installs .NET
-      SDKs the Nix build does not need. The flake itself builds locally on macOS and Linux.
 - [ ] **Report the Z3 `ConstructorList` finalizer bug upstream** (see above).
 - [ ] **Dispose Z3 contexts deterministically.** `Solver.Dispose()` is never called; results keep
       their solver alive for `extract`. Disposing when a task or result is discarded would free
