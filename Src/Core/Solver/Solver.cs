@@ -433,7 +433,7 @@
 
             Context = new Z3Context(settings);
             Z3Solver = Context.MkSolver();
-            Z3Solver.Set("core.minimize_partial", true);
+            // "core.minimize_partial" was removed in Z3 5.x; Z3's default core handling is used instead.
         }
 
         /// <summary>
@@ -473,14 +473,16 @@
         {
             if (!disposed)
             {
-                if (disposing && Context != null)
-                {
-                    Context.Dispose();
-                }
-
+                // The solver must be released before the context that owns it;
+                // disposing the context first frees memory the solver still uses.
                 if (disposing && Z3Solver != null)
                 {
                     Z3Solver.Dispose();
+                }
+
+                if (disposing && Context != null)
+                {
+                    Context.Dispose();
                 }
             }
 

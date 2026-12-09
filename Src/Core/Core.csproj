@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <TargetFrameworks>net6.0;net7.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
     <Platforms>ARM64;x64</Platforms>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
@@ -32,20 +32,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Antlr4.Runtime.Standard" Version="4.7.2" />
+    <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
   </ItemGroup>
 
-  <Choose>
-  <When Condition="'$(Platform)' == 'x64'">
-    <ItemGroup>
-      <PackageReference Include="Microsoft.Z3" Version="4.8.11" />
-    </ItemGroup>
-  </When>
-  <When Condition="$([MSBuild]::IsOSPlatform('OSX')) and '$(Platform)' == 'ARM64'">
-    <ItemGroup>
-      <PackageReference Include="VUISIS.Microsoft.Z3" Version="4.8.11" />
-    </ItemGroup>
-  </When>
-  </Choose>
+  <ItemGroup>
+    <!-- Official Z3 package from the GitHub release; run Bld/fetch-z3.sh first. -->
+    <PackageReference Include="Microsoft.Z3" Version="5.5.0" />
+  </ItemGroup>
 
 </Project>

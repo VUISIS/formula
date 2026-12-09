@@ -2,9 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <TargetFramework>net6.0</TargetFramework>
-    <TargetFrameworkIdentifier>.NETCOREAPP</TargetFrameworkIdentifier>
-    <TargetFrameworkVersion>6.0</TargetFrameworkVersion>
+    <TargetFramework>net8.0</TargetFramework>
     <Platforms>ARM64;x64</Platforms>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
@@ -23,7 +21,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="16.3.0" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.28" />
     <ProjectReference Include="..\..\Core\Core.csproj" Configuration="$(Configuration)" Platform="$(Platform)"/>
   </ItemGroup>
 </Project>

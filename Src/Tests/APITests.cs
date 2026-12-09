@@ -12,7 +12,7 @@ namespace Tests
         [Fact]
         public void TestLexer()
         {
-            ICharStream charStream = Antlr4.Runtime.CharStreams.fromstring("partial model {}");
+            ICharStream charStream = Antlr4.Runtime.CharStreams.fromString("partial model {}");
             FormulaLexer lexer = new FormulaLexer(charStream);
             CommonTokenStream tokenStream = new CommonTokenStream(lexer);
             tokenStream.Fill();

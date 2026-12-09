@@ -29,6 +29,17 @@ $ nix run github:VUISIS/formula-dotnet
 ```
 
 ### With .NET on x64 or Apple Silicon ARM64
+FORMULA targets net8.0, net10.0 and net11.0, so building all targets requires the .NET 11 SDK
+(or newer). Running a given target requires its matching .NET runtime.
+
+FORMULA uses Z3 5.5.0, which is not published on nuget.org. Before the first build, download the
+official Z3 NuGet package from the Z3 GitHub release into the local feed `Ext/Z3/nuget`
+(configured in `nuget.config`) by running, from the repository root:
+
+```bash
+$ ./Bld/fetch-z3.sh
+```
+
 To build the command line interpreter, run the following commands from Src/CommandLine.
 
 ```bash

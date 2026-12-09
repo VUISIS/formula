@@ -10,14 +10,14 @@ buildDotnetModule rec {
   nugetDeps = ./nuget.nix;
   projectFile = "Src/CommandLine/CommandLine.sln";
 
-  dotnetFlags = [ "/p:TargetFramework=net6.0" "/p:TargetFrameworks=net6.0" "/p:Configuration=Release" "/p:Platform=x64" ];
+  dotnetFlags = [ "/p:TargetFramework=net8.0" "/p:TargetFrameworks=net8.0" "/p:Configuration=Release" "/p:Platform=x64" ];
 
-  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
   postFixup = if stdenv.isLinux then ''
     mv $out/bin/VUISIS.Formula.x64 $out/bin/formula
   '' else lib.optionalString stdenv.isDarwin ''
-    makeWrapper ${dotnetCorePackages.runtime_6_0}/bin/dotnet $out/bin/formula \
+    makeWrapper ${dotnetCorePackages.runtime_8_0}/bin/dotnet $out/bin/formula \
       --add-flags "$out/lib/formula-dotnet/VUISIS.Formula.x64.dll" \
       --prefix DYLD_LIBRARY_PATH : $out/lib/formula-dotnet/runtimes/macos/native
   '';
