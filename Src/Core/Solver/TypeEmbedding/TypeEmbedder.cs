@@ -653,6 +653,14 @@
             }
 
             var sorts = Context.MkDatatypeSorts(sortNames, cons);
+
+            // Workaround for the Z3 .NET binding (seen in 5.5.0): MkDatatypeSorts creates
+            // temporary ConstructorList objects whose finalizer calls Z3_del_constructor_list
+            // without checking that the context is still alive. If the GC finalizes the
+            // Context first, the process crashes on the finalizer thread. Finalize those
+            // temporaries now, while this embedder still keeps the Context alive.
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
             foreach (var kv in idToEmbedding)
             {
                 if (kv.Value.Kind == TypeEmbeddingKind.Constructor)

@@ -165,7 +165,6 @@ namespace QUT.Gppg
         private class AcceptException : Exception
         {
             internal AcceptException() { }
-            protected AcceptException(SerializationInfo i, StreamingContext c) : base(i, c) { }
         }
         [Serializable]
         [SuppressMessage("Microsoft.Design", "CA1064:ExceptionsShouldBePublic")]
@@ -174,7 +173,6 @@ namespace QUT.Gppg
         private class AbortException : Exception
         {
             internal AbortException() { }
-            protected AbortException(SerializationInfo i, StreamingContext c) : base(i, c) { }
         }
         [Serializable]
         [SuppressMessage("Microsoft.Design", "CA1064:ExceptionsShouldBePublic")]
@@ -183,7 +181,6 @@ namespace QUT.Gppg
         private class ErrorException : Exception
         {
             internal ErrorException() { }
-            protected ErrorException(SerializationInfo i, StreamingContext c) : base(i, c) { }
         }
 
         // The following methods are only called from within
