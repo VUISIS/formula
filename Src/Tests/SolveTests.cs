@@ -151,5 +151,31 @@ namespace Tests
             _ciFixture.RunCommand("solve pm 1 Simple.conforms", "SolveTests: Solve command for SimpleSolvable.4ml failed.");
             Assert.True(_ciFixture.GetSolveResult(), "SolveTests: No solutions found for partial model pm in SimpleSolvable.4ml.");
         }
+
+        [Fact]
+        public void TestSymbolicJoinEqualityExample()
+        {
+            _ciFixture.RunCommand("load " + Path.GetFullPath("../../../../../../../Tst/Tests/Symbolic/SymbolicJoinEquality.4ml"), "SolveTests: Load command for SymbolicJoinEquality.4ml failed.");
+            Assert.True(_ciFixture.GetLoadResult(), "SolveTests: Loading SymbolicJoinEquality.4ml failed.");
+
+            _ciFixture.RunCommand("solve pm 1 JoinEquality.conforms", "SolveTests: Solve command for SymbolicJoinEquality.4ml failed.");
+
+            //// The solution is written to the console; check its values, not only that one exists.
+            var stdout = System.Console.Out;
+            var solution = new StringWriter();
+            try
+            {
+                System.Console.SetOut(solution);
+                _ciFixture.RunCommand("extract 0 0 s", "SolveTests: Extract command for SymbolicJoinEquality.4ml failed.");
+            }
+            finally
+            {
+                System.Console.SetOut(stdout);
+            }
+
+            Assert.True(_ciFixture.GetSolveResult(), "SolveTests: No solutions found for partial model pm in SymbolicJoinEquality.4ml.");
+            Assert.Contains("A(8)", solution.ToString());
+            Assert.Contains("B(4)", solution.ToString());
+        }
     }
 }

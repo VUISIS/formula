@@ -1,0 +1,17 @@
+domain JoinEquality
+{
+  A ::= new (v: Integer).
+  B ::= new (v: Integer).
+
+  // The only solution is p = 8, q = 4. The rule joins two facts, and when it is triggered
+  // by B the variable p is already bound to q + 4 before A(p) is matched.
+  ok :- A(p), B(q), p = q + 4, p + q = 12.
+
+  conforms ok.
+}
+
+partial model pm of JoinEquality
+{
+  A(x).
+  B(y).
+}
