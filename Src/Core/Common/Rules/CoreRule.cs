@@ -1917,6 +1917,14 @@
                 else if (Unifier.IsUnifiable(varNode.Binding, binding, true, partitions))
                 {
                     var bindings = facts.GetBindings(varNode.Binding, binding, partitions);
+                    if (bindings.Count == 0 && varNode.Binding != binding)
+                    {
+                        //// The terms only unify symbolically (e.g. x with y + 4, where the variable was already
+                        //// bound to an expression), and there are no variable bindings that express this.
+                        //// Without this constraint the match would hold for every value of the symbolic constants.
+                        facts.PendEqualityConstraint(varNode.Binding, binding);
+                    }
+
                     foreach (var kv in bindings)
                     {
                         facts.PendEqualityConstraint(kv.Key, kv.Value);
