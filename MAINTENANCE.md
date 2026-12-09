@@ -64,10 +64,10 @@ runtime from nixpkgs, for x64 or ARM64 depending on the host.
   the hash is the SHA-256 from `Bld/fetch-z3.sh` in SRI form). The Nix build replaces the repo's
   NuGet sources with its own offline source, so Z3 is provided through `buildInputs`. For
   `fetch-deps`, which keeps `nuget.config`, the package is also copied into `Ext/Z3/nuget`.
-- **Verified (2026-12-08):** builds with 0 warnings and solves models on aarch64-linux and
-  x86_64-linux, in Docker. Not verified on macOS (Darwin).
+- **Verified (2026-12-08):** builds with 0 warnings and solves models on aarch64-darwin
+  (native Nix 2.36) and on aarch64-linux and x86_64-linux (in Docker). x86_64-darwin is untested.
 
-Without a local Nix install, the Linux build can be checked in Docker. On macOS the Docker VM
+Without a local Nix install (or to build for Linux from a Mac), the Linux build can be checked in Docker. On macOS the Docker VM
 emulates x86_64, so both Linux systems can be built:
 
 ```bash
@@ -119,9 +119,8 @@ On macOS the CLI starts an interactive prompt that reads keys directly and throw
 ## Open tasks
 
 - [ ] **Run CI on Linux and Windows.** The upgrade was only built and tested on macOS ARM64.
-- [ ] **Nix on macOS.** The flake builds on Linux (see "Nix build") but was not tried on Darwin.
-      The CI job in `build.yml` also still uses `cachix/install-nix-action@v22` and installs
-      .NET SDKs it does not need.
+- [ ] **Nix CI job.** `build.yml` still uses `cachix/install-nix-action@v22` and installs .NET
+      SDKs the Nix build does not need. The flake itself builds locally on macOS and Linux.
 - [ ] **Report the Z3 `ConstructorList` finalizer bug upstream** (see above).
 - [ ] **Dispose Z3 contexts deterministically.** `Solver.Dispose()` is never called; results keep
       their solver alive for `extract`. Disposing when a task or result is discarded would free
