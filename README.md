@@ -40,6 +40,12 @@ official Z3 NuGet package from the Z3 GitHub release into the local feed `Ext/Z3
 $ ./Bld/fetch-z3.sh
 ```
 
+Without bash (e.g. on Windows), do the same by hand: download `Microsoft.Z3.5.5.0.nupkg` from the
+[Z3 5.5.0 release](https://github.com/Z3Prover/z3/releases/tag/z3-5.5.0) and save it in
+`Ext/Z3/nuget/` (create the folder). If an older Z3 was restored before, clear it with
+`dotnet nuget locals all --clear`. Why this is needed, how to move to a newer Z3, known issues and
+open maintenance tasks are described in [MAINTENANCE.md](MAINTENANCE.md).
+
 To build the command line interpreter, run the following commands from Src/CommandLine.
 
 ```bash

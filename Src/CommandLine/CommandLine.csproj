@@ -72,6 +72,12 @@
           <IsPackable>True</IsPackable>
         </PropertyGroup>
       </When>
+      <When Condition="'$(Platform)' == 'ARM64'">
+        <!-- Linux and Windows ARM64: same assembly name as macOS ARM64, not packaged as a tool. -->
+        <PropertyGroup>
+          <AssemblyName>VUISIS.Formula.ARM64</AssemblyName>
+        </PropertyGroup>
+      </When>
     </Choose>
     
     <PropertyGroup>

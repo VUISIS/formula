@@ -11,8 +11,12 @@
 
   outputs = { self, nixpkgs, utils, ... }:
     utils.lib.eachDefaultSystem (system:
-      with import nixpkgs { inherit system; }; {
-        defaultPackage = callPackage ./formula.nix {};
+      let
+        pkgs = import nixpkgs { inherit system; };
+        formula = pkgs.callPackage ./formula.nix { };
+      in {
+        packages.default = formula;
+        defaultPackage = formula; # for older Nix versions
       }
     );
 }
